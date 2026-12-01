@@ -147,7 +147,8 @@ function calculate(){
             secondNumber = '';
             return;
         }
-        currentDisplay(result);
+        const roundedResults = roundResults(result);
+        currentDisplay(roundedResults);
         firstNumber = String(result);
         operation = null;
         secondNumber = '';
@@ -161,4 +162,10 @@ function clear(){
     operation = null;
     secondNumber = '';
     isShowigResult = false;
+}
+
+//round results to 3 decimals
+function roundResults(num){
+    return Math.round(num * 1000)/1000;
+
 }
