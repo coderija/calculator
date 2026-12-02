@@ -1,7 +1,7 @@
 let firstNumber ='';
 let operation = null;
 let secondNumber = '';
-let isShowigResult = false;
+let isShowingResult = false;
 
 const numberButtons = document.querySelectorAll('[data-number]');
 const display = document.getElementById('current');
@@ -9,7 +9,7 @@ const operationButtons = document.querySelectorAll('[data-operator]');
 const equalButton = document.querySelector('[data-action="equals"]');
 const clearButton = document.getElementById('clear');
 const decimalButton = document.querySelector('[data-action= "decimal"]');
-
+const deleteButton = document.querySelector('[data-action = "delete"]');
 
 //event listeners
 numberButtons.forEach((button)=> button.addEventListener('click',() => 
@@ -19,6 +19,7 @@ operationButtons.forEach((button) => button.addEventListener('click', ()=>
 equalButton.addEventListener('click',calculate);
 clearButton.addEventListener('click', clear);
 decimalButton.addEventListener('click', appendPoint);
+
 
 //basic math functions
 function add(a,b){
@@ -69,9 +70,9 @@ function currentDisplay(num){
 
 //add digit to a number & check if the there's a result on the screen
 function appendDigit(aDigit) {
-    if(isShowigResult === true){
+    if(isShowingResult === true){
         firstNumber = '';
-        isShowigResult = false;
+        isShowingResult = false;
     }
 
     if(operation === null ){
@@ -106,7 +107,7 @@ function chooseOperator(op) {
         }
     }
     operation = op;
-    isShowigResult = false;
+    isShowingResult = false;
   }
   
 //a helper function to handle decimal button 
@@ -121,9 +122,9 @@ function addPoint(current) {
   }
 
   function appendPoint() {
-    if (isShowigResult === true){
+    if (isShowingResult === true){
         firstNumber = '';
-        isShowigResult = false;
+        isShowingResult = false;
     }
     if (operation === null){
         firstNumber = addPoint(firstNumber);
@@ -152,7 +153,7 @@ function calculate(){
         firstNumber = String(result);
         operation = null;
         secondNumber = '';
-        isShowigResult = true;
+        isShowingResult = true;
     }
 }
 //clear numbers and operations
@@ -161,7 +162,21 @@ function clear(){
     firstNumber = '';
     operation = null;
     secondNumber = '';
-    isShowigResult = false;
+    isShowingResult = false;
+}
+
+function deleteDigit(){
+    if(isShowingResult === true ||(operation!== null && secondNumber ==='')){
+        return;
+    }
+    if (operation === null){
+        firstNumber = firstNumber.slice(0, -1);
+        currentDisplay(firstNumber);
+    }
+    else{
+        secondNumber = secondNumber.slice(0, -1);
+        currentDisplay(secondNumber);
+    }
 }
 
 //round results to 3 decimals
@@ -169,3 +184,4 @@ function roundResults(num){
     return Math.round(num * 1000)/1000;
 
 }
+
