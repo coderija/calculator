@@ -10,6 +10,7 @@ const equalButton = document.querySelector('[data-action="equals"]');
 const clearButton = document.getElementById('clear');
 const decimalButton = document.querySelector('[data-action= "decimal"]');
 const deleteButton = document.querySelector('[data-action = "delete"]');
+const historyDisplay = document.getElementById('history');
 
 //event listeners
 numberButtons.forEach((button)=> button.addEventListener('click',() => 
@@ -85,6 +86,7 @@ function appendDigit(aDigit) {
      secondNumber = addToNumber(secondNumber, aDigit);
      currentDisplay(secondNumber);
     }
+    historyDisplay.textContent = `${firstNumber} ${operation} ${secondNumber}`;
   }
   //a helper to fix the multiple leading zeros
   function addToNumber(current, digit){
@@ -108,6 +110,7 @@ function chooseOperator(op) {
     }
     operation = op;
     isShowingResult = false;
+    historyDisplay.textContent = `${firstNumber} ${operation}`;
   }
   
 //a helper function to handle decimal button 
@@ -148,6 +151,9 @@ function calculate(){
             secondNumber = '';
             return;
         }
+        
+        historyDisplay.textContent = `${firstNumber} ${operation} ${secondNumber}`;
+
         const roundedResults = roundResults(result);
         currentDisplay(roundedResults);
         firstNumber = String(result);
@@ -155,6 +161,7 @@ function calculate(){
         secondNumber = '';
         isShowingResult = true;
     }
+
 }
 //clear numbers and operations
 function clear(){
@@ -163,6 +170,7 @@ function clear(){
     operation = null;
     secondNumber = '';
     isShowingResult = false;
+    historyDisplay.textContent ='';
 }
 
 function deleteDigit(){
