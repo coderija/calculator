@@ -20,7 +20,7 @@ operationButtons.forEach((button) => button.addEventListener('click', ()=>
 equalButton.addEventListener('click',calculate);
 clearButton.addEventListener('click', clear);
 decimalButton.addEventListener('click', appendPoint);
-
+deleteButton.addEventListener('click', deleteDigit);
 
 //basic math functions
 function add(a,b){
